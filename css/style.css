@@ -92,3 +92,5 @@ main{padding:16px}#tbar{margin:-16px -16px 12px;padding:10px 16px;top:-16px}inpu
 @media(display-mode:standalone){body{background:#000}}
 .brand .name{font-size:clamp(26px,3.9vw,42px)}.brand .name span{white-space:nowrap}@media(max-width:760px){.brand .name{font-size:clamp(26px,8vw,38px)}}
 @media(max-width:760px){.seg button{padding:12px 6px}}
+.sn{display:grid;line-height:1.1;font-size:15px}.sn .g,.hname .g{background:linear-gradient(90deg,#64d2ff,#0a84ff);-webkit-background-clip:text;background-clip:text;color:transparent}.sn small{color:var(--m);font-size:.66rem;margin-top:3px;letter-spacing:.2em}
+.hname{font-size:.95rem;letter-spacing:-.01em;margin-bottom:-6px}
