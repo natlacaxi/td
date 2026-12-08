@@ -1,7 +1,7 @@
 import{R}from'./realtime.js';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],LS=localStorage;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const DEF={size:56,speed:6,color:'#ffffff',bg:'#000000',font:'-apple-system,system-ui,sans-serif',align:'center',mirror:false,guide:true,bold:true,tDir:'up',tMin:5,tSec:0,tShow:true,tSize:18,tWarn:30,tEnd:true,tStop:false,tLink:false};
+const DEF={size:56,speed:6,color:'#ffffff',bg:'#000000',font:'-apple-system,system-ui,sans-serif',align:'center',mirror:false,guide:true,bold:true,tDir:'up',tMin:5,tSec:0,tShow:true,tSize:18,tWarn:30,tEnd:true,tStop:false,tSync:true};
 const saved=JSON.parse(LS.dnwCfg||'{}'),cfg={...DEF,...saved};
 if(saved.tDur!=null&&saved.tMin==null){cfg.tMin=Math.floor(saved.tDur);cfg.tSec=Math.round(saved.tDur%1*60)}delete cfg.tDur;
 let code=LS.dnwCode,name=LS.dnwName,ID=LS.dnwId||(LS.dnwId=crypto.randomUUID().slice(0,8));
@@ -58,7 +58,7 @@ function renderDev(){$('#devList').innerHTML=Object.entries(dev).sort((a,b)=>(b[
 $('#devList').onclick=e=>{const c=e.target.closest('[data-d]');if(!c)return;const k=c.dataset.d,b=e.target.closest('button');pick(k);if(b?.dataset.go)showView(b.dataset.go);else if(b&&'init'in b.dataset){initScreen(k);showView('present')}else if(b&&'del'in b.dataset)R.forget(k)};
 
 // Contrôles (partagés entre Prompteur et Présentation)
-const SPEC={size:['r','Taille',16,220],speed:['r','Vitesse',1,40],color:['c','Couleur du texte'],bg:['c','Fond'],font:['s','Police'],align:['g','Alignement'],mirror:['w','Miroir'],guide:['w','Repère de lecture'],bold:['w','Gras'],tShow:['w','Afficher sur l’écran'],tSize:['r','Taille du minuteur',12,96],tWarn:['n','Alerte avant la fin',0,3600,'s'],tEnd:['w','Alerte de fin (flash + vibration)'],tStop:['w','Figer l’affichage à 0:00'],tLink:['w','Lier au défilement du prompteur']};
+const SPEC={size:['r','Taille',16,220],speed:['r','Vitesse',1,40],color:['c','Couleur du texte'],bg:['c','Fond'],font:['s','Police'],align:['g','Alignement'],mirror:['w','Miroir'],guide:['w','Repère de lecture'],bold:['w','Gras'],tShow:['w','Afficher sur l’écran'],tSize:['r','Taille du minuteur',12,96],tWarn:['n','Alerte avant la fin',0,3600,'s'],tEnd:['w','Alerte de fin (flash + vibration)'],tStop:['w','Figer l’affichage à 0:00'],tSync:['w','Minuteur lié au prompteur (lancer / pause ensemble)']};
 const FONTS=[['Système','-apple-system,system-ui,sans-serif'],['Serif','Georgia,serif'],['Mono','ui-monospace,Menlo,monospace'],['Impact','Impact,sans-serif'],['Arrondie','ui-rounded,"SF Pro Rounded",system-ui,sans-serif']];
 const SW=['#ffffff','#ffd60a','#30d158','#64d2ff','#ff453a','#000000'];
 function ctl(keys){return keys.map(k=>{const[t,l,a,b,u]=SPEC[k];let i;
@@ -70,7 +70,7 @@ function ctl(keys){return keys.map(k=>{const[t,l,a,b,u]=SPEC[k];let i;
  else i=`<label class="sw-t"><input type="checkbox" data-k="${k}"><span></span></label>`;
  return`<div class="ctl"><span>${l}</span><div class="ci">${i}</div></div>`}).join('')}
 $('#ctlP').innerHTML=ctl(['size','speed','color','bg','font','align','mirror','guide','bold']);$('#ctlS').innerHTML=ctl(['size','color','bg','font','align','bold']);
-$('#ctlTA').innerHTML=ctl(['tShow','tSize','tWarn','tEnd','tStop','tLink']);
+$('#ctlTA').innerHTML=ctl(['tShow','tSize','tWarn','tEnd','tStop','tSync']);
 // Minuteur : minutes + secondes, réglages rapides / avancés
 const LIM={tMin:[0,600],tSec:[0,59],tWarn:[0,3600]};
 const CH=[['up','Chrono ↑'],[30,'30 s'],[60,'1 min'],[120,'2 min'],[180,'3 min'],[300,'5 min'],[600,'10 min'],[900,'15 min'],[1800,'30 min']];
@@ -93,7 +93,7 @@ setUI();
 
 // Envoi / pilotage
 function start(m,text,title,x){if(!target)return toast('Sélectionne un appareil');const S=sess[target]||{};
- R.sess(target,{mode:m,text,title:title||'',size:cfg.size,speed:cfg.speed,color:cfg.color,bg:cfg.bg,font:cfg.font,align:cfg.align,mirror:cfg.mirror,guide:cfg.guide,bold:cfg.bold,running:m==='prompter',blank:false,restart:(S.restart||0)+1,init:false,tDir:cfg.tDir,tMin:cfg.tMin,tSec:cfg.tSec,tShow:cfg.tShow,tSize:cfg.tSize,tWarn:cfg.tWarn,tEnd:cfg.tEnd,tStop:cfg.tStop,tRun:false,tBase:0,...x})}
+ R.sess(target,{mode:m,text,title:title||'',size:cfg.size,speed:cfg.speed,color:cfg.color,bg:cfg.bg,font:cfg.font,align:cfg.align,mirror:cfg.mirror,guide:cfg.guide,bold:cfg.bold,running:m==='prompter',blank:false,restart:(S.restart||0)+1,init:false,tDir:cfg.tDir,tMin:cfg.tMin,tSec:cfg.tSec,tShow:cfg.tShow,tSize:cfg.tSize,tWarn:cfg.tWarn,tEnd:cfg.tEnd,tStop:cfg.tStop,tSync:cfg.tSync,...(cfg.tSync&&m==='prompter'?{tRun:true,tStart:R.TS()}:{tRun:false}),tBase:0,...x})}
 // Initialiser un écran à distance : l’appareil est prévenu (notification) et passe en écran prêt
 function initScreen(k){k=k||target;if(!k)return toast('Sélectionne un appareil');if(k!==ID&&!dev[k]?.online)return toast('Cet appareil est hors ligne');
  pick(k);start('present','Écran prêt','',{init:true,guide:false});presOn=k;toast('Écran initialisé : '+(dev[k]?.name||''))}
@@ -101,14 +101,16 @@ $('#sInit').onclick=()=>initScreen();
 const need=()=>sess[target]?true:(toast('Aucune session active sur cet appareil'),false);
 $('#pGo').onclick=()=>{const t=$('#pText').value;if(!t.trim())return toast('Texte vide');start('prompter',t,$('#pTitle').value)};
 $('#pUpd').onclick=()=>need()&&R.sess(target,{text:$('#pText').value,title:$('#pTitle').value});
-$('#pToggle').onclick=()=>need()&&R.sess(target,{running:!sess[target].running});
+$('#pToggle').onclick=()=>{if(!need())return;const S=sess[target],r=!S.running;R.sess(target,{running:r,...tsy(S,r)})};
 $('#pTop').onclick=()=>need()&&R.sess(target,{restart:(sess[target].restart||0)+1});
 $('#pStop').onclick=$('#sEnd').onclick=()=>{if(target){R.endSess(target);presOn=null}};
 $('#pMsg').onclick=()=>{const b=$('#pText').value.trim();if(!target||!b)return toast('Texte ou appareil manquant');R.sendMsg(target,{fromName:name,title:$('#pTitle').value||'Message',body:b});toast('Message envoyé')};
 $('#pSave').onclick=()=>{const b=$('#pText').value.trim();if(!b)return;R.saveText(null,{title:$('#pTitle').value.trim()||'Sans titre',body:b});toast('Enregistré')};
 $('#pLib').onchange=e=>{const t=texts[e.target.value];if(t){$('#pTitle').value=t.title;$('#pText').value=t.body}};
 function renderLib(){const v=$('#pLib').value;$('#pLib').innerHTML='<option value="">Bibliothèque…</option>'+Object.entries(texts).map(([k,t])=>`<option value="${k}">${esc(t.title)}</option>`).join('');$('#pLib').value=v}
-const linked=S=>cfg.tLink&&S.mode==='prompter';
+const linked=S=>cfg.tSync&&S.mode==='prompter';
+// minuteur lié : pause / reprise du défilement => pause / reprise du minuteur
+const tsy=(S,run)=>S.tSync&&S.mode==='prompter'&&(S.tRun||S.tBase)?run?(S.tRun?{}:{tRun:true,tStart:R.TS()}):(S.tRun?{tRun:false,tBase:(S.tBase||0)+R.now()-S.tStart}:{}):{};
 $('#tStart').onclick=()=>{const S=sess[target];if(!need()||S.tRun)return;R.sess(target,{tRun:true,tStart:R.TS(),tDir:cfg.tDir,tMin:cfg.tMin,tSec:cfg.tSec,...linked(S)&&{running:true}})};
 $('#tPause').onclick=()=>{const S=sess[target];if(S?.tRun)R.sess(target,{tRun:false,tBase:(S.tBase||0)+R.now()-S.tStart,...linked(S)&&{running:false}})};
 $('#tReset').onclick=()=>need()&&R.sess(target,{tRun:false,tBase:0});
@@ -147,15 +149,16 @@ const lock=()=>navigator.wakeLock?.request('screen').then(l=>wl=l).catch(()=>{})
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!st.classList.contains('hidden'))lock()});
 // Notifications (app ouverte ou en arrière-plan : Web Notifications via le service worker)
 const nOk=()=>'Notification'in window;
-async function notify(title,body,tag,o={}){if(!nOk()||Notification.permission!=='granted'||LS.dnwNotif!=='1'||(!o.force&&!document.hidden))return;
+async function notify(title,body,tag,o={}){if(!nOk()||Notification.permission!=='granted'||LS.dnwNotif==='0'||(!o.force&&!document.hidden))return;
  const opt={body,tag,renotify:true,icon:'icons/icon-192.png',badge:'icons/badge-96.png',vibrate:[120,60,120],data:{tag},...o.actions&&{actions:o.actions}};
  try{const r=await navigator.serviceWorker?.getRegistration();r?await r.showNotification(title,opt):new Notification(title,opt)}catch{}}
-function nUI(){$('#nOn').checked=LS.dnwNotif==='1'&&nOk()&&Notification.permission==='granted';$('#nAsk').checked=LS.dnwAsk==='1';
+function nUI(){$('#nOn').checked=LS.dnwNotif!=='0'&&nOk()&&Notification.permission==='granted';$('#nBanner').classList.toggle('hidden',!(nOk()&&Notification.permission==='default'&&LS.dnwNotif!=='0'));$('#nAsk').checked=LS.dnwAsk==='1';
  $('#nHint').textContent=!nOk()?'Notifications non prises en charge par ce navigateur.':Notification.permission==='denied'?'Notifications bloquées : autorise-les dans les réglages du navigateur ou du site.':/iPad|iPhone|iPod/.test(ua)&&!matchMedia('(display-mode: standalone)').matches?'Sur iPhone / iPad, installe d’abord l’application sur l’écran d’accueil.':'Les notifications arrivent tant que l’application reste ouverte ou en arrière-plan sur cet appareil.'}
 $('#nOn').onchange=async e=>{if(!e.target.checked){LS.dnwNotif='0';return nUI()}if(!nOk()){toast('Notifications indisponibles ici');return nUI()}
  const p=Notification.permission==='granted'?'granted':await Notification.requestPermission();LS.dnwNotif=p==='granted'?'1':'0';if(p!=='granted')toast('Autorisation refusée');nUI()};
+$('#nEnable').onclick=()=>{$('#nOn').checked=true;$('#nOn').onchange({target:$('#nOn')})};
 $('#nAsk').onchange=e=>LS.dnwAsk=e.target.checked?'1':'0';
-$('#nTest').onclick=()=>LS.dnwNotif!=='1'?toast('Active d’abord les notifications'):notify('TalcoDNW','Notification de test : tout fonctionne.','test',{force:true});
+$('#nTest').onclick=()=>!nOk()||Notification.permission!=='granted'||LS.dnwNotif==='0'?toast('Active d’abord les notifications'):notify('TalcoDNW','Notification de test : tout fonctionne.','test',{force:true});
 nUI();
 // Demande d’écran (confirmation avant ouverture à distance)
 function showAsk(S){const n=dev[S.from]?.name||'Un appareil',t=`${n} ${S.init?'veut initialiser':S.mode==='present'?'veut afficher une présentation sur':'veut lancer un prompteur sur'} cet écran.`;
@@ -180,8 +183,8 @@ function renderStage(){const S=sess[ID];
 function tick(t){const S=sess[ID];if(!run||!S)return run=false;if(last){pos+=(S.speed||6)*10*(t-last)/1000;sc.scrollTop=pos;if(pos>=sc.scrollHeight-sc.clientHeight){run=false;R.sess(ID,{running:false});return}}last=t;requestAnimationFrame(tick)}
 $$('[data-s]').forEach(b=>b.onclick=e=>{e.stopPropagation();const S=sess[ID];if(!S)return;const a=b.dataset.s,v=S.speed||6,z=S.size||56;
  if(a==='close')return R.endSess(ID);
- R.sess(ID,{toggle:{running:!S.running},slower:{speed:Math.max(1,v-1)},faster:{speed:Math.min(40,v+1)},smaller:{size:Math.max(16,z-6)},bigger:{size:Math.min(260,z+6)},top:{restart:(S.restart||0)+1},blank:{blank:!S.blank}}[a])});
-sc.onclick=()=>{const S=sess[ID];if(S?.mode==='prompter')R.sess(ID,{running:!S.running})};
+ R.sess(ID,{toggle:{running:!S.running,...tsy(S,!S.running)},slower:{speed:Math.max(1,v-1)},faster:{speed:Math.min(40,v+1)},smaller:{size:Math.max(16,z-6)},bigger:{size:Math.min(260,z+6)},top:{restart:(S.restart||0)+1},blank:{blank:!S.blank}}[a])});
+sc.onclick=()=>{const S=sess[ID];if(S?.mode==='prompter')R.sess(ID,{running:!S.running,...tsy(S,!S.running)})};
 function wake(){st.classList.add('awake');clearTimeout(idle);idle=setTimeout(()=>st.classList.remove('awake'),3000)}
 ['pointermove','pointerdown'].forEach(ev=>st.addEventListener(ev,wake));
 addEventListener('keydown',e=>{if(st.classList.contains('hidden')||e.target.matches('input,textarea'))return;const k={' ':'toggle',ArrowUp:'faster',ArrowDown:'slower',Escape:'close',Home:'top',b:'blank'}[e.key];if(k){e.preventDefault();$(`[data-s=${k}]`).click();wake()}});

@@ -1,4 +1,4 @@
-const C='talcodnw-v5',F=['./','index.html','css/style.css','js/app.js','js/realtime.js','manifest.webmanifest','icons/logo-264.png','icons/logo-96.png','icons/icon-192.png','icons/badge-96.png'];
+const C='talcodnw-v6',F=['./','index.html','css/style.css','js/app.js','js/realtime.js','manifest.webmanifest','icons/logo-264.png','icons/logo-96.png','icons/icon-192.png','icons/badge-96.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||(u.origin!==location.origin&&u.host!=='www.gstatic.com'))return;
