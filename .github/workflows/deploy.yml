@@ -6,18 +6,38 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   checks: write
 
 concurrency:
   group: deploy-talcodnw
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Décompresser le zip et ranger les dossiers dans le dépôt
+        run: |
+          shopt -s nullglob
+          zips=(*.zip)
+          if [ ${#zips[@]} -gt 0 ]; then
+            for z in "${zips[@]}"; do
+              unzip -o "$z" -x '.github/*' '__MACOSX/*'
+              rm -f "$z"
+            done
+            if [ ! -f index.html ]; then
+              i=$(find . -maxdepth 2 -name index.html -not -path './.git/*' | head -n1)
+              if [ -n "$i" ]; then d=$(dirname "$i"); cp -a "$d"/. . ; rm -rf "$d"; fi
+            fi
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git diff --cached --quiet || git commit -m "Décompression automatique du zip"
+            git push
+          fi
 
       - name: Firebase Hosting (site en ligne)
         uses: FirebaseExtended/action-hosting-deploy@v0
