@@ -1,9 +1,13 @@
-TalcoDNW — déploiement automatique (GitHub -> Firebase Hosting)
-1. Firebase : Hosting > Commencer (une fois). Paramètres du projet > Comptes de service > Générer une nouvelle clé privée (fichier JSON).
-2. GitHub : crée un dépôt, branche "main". Settings > Secrets and variables > Actions > New secret :
+TalcoDNW — Talco-Distancial-Networks-Working
+Déploiement automatique : GitHub -> Firebase Hosting (https://itn-1-b2660.web.app)
+
+1. Firebase (console) : Hosting > Commencer. Paramètres du projet > Comptes de service > Générer une nouvelle clé privée (JSON).
+   IAM : donne au compte firebase-adminsdk les rôles Firebase Hosting Admin, API Keys Viewer, Firebase Rules Admin.
+2. GitHub : dépôt, branche "main". Settings > Secrets and variables > Actions > New repository secret :
    nom FIREBASE_SERVICE_ACCOUNT_ITN_1_B2660, valeur = tout le contenu du JSON.
-3. Envoie le contenu de ce dossier À LA RACINE du dépôt (index.html à la racine). Le dossier .github/workflows/deploy.yml doit y être
-   (si l'upload web ignore les dossiers cachés : Add file > Create new file > .github/workflows/deploy.yml, et colle le contenu).
-4. Chaque envoi sur main publie le site : https://itn-1-b2660.web.app
-5. Règles Realtime Database : déployées par le même workflow si le compte de service a le rôle "Firebase Rules Admin" (IAM). Sinon, colle database.rules.json dans la console.
+3. Crée à la main (une seule fois) .github/workflows/deploy.yml (Add file > Create new file) et colle le contenu du fichier fourni.
+4. Envoie ce zip À LA RACINE du dépôt : le workflow le décompresse, range les dossiers dans le dépôt, puis publie le site.
+5. Règles de la base : database.rules.json (publiées par le workflow, ou à coller dans Realtime Database > Règles).
+
+Fichiers : index.html, css/, js/app.js (interface), js/realtime.js (Firebase temps réel), icons/, manifest.webmanifest, sw.js.
 Le code à 6 chiffres reste la seule protection du compte.
