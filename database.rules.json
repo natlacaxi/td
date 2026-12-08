@@ -1,0 +1,16 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "tdnw": {
+      "$code": {
+        ".read": "$code.matches(/^[0-9]{6}$/)",
+        ".write": "$code.matches(/^[0-9]{6}$/)",
+        "devices": {"$d": {".validate": "newData.hasChild('name') && newData.child('name').isString() && newData.child('name').val().length <= 30"}},
+        "texts": {"$t": {".validate": "newData.child('body').isString() && newData.child('body').val().length <= 50000"}},
+        "session": {"$d": {"text": {".validate": "newData.isString() && newData.val().length <= 50000"}}},
+        "inbox": {"$d": {"$m": {".validate": "newData.child('body').isString() && newData.child('body').val().length <= 50000"}}}
+      }
+    }
+  }
+}

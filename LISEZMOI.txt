@@ -1,0 +1,9 @@
+TalcoDNW — déploiement automatique (GitHub -> Firebase Hosting)
+1. Firebase : Hosting > Commencer (une fois). Paramètres du projet > Comptes de service > Générer une nouvelle clé privée (fichier JSON).
+2. GitHub : crée un dépôt, branche "main". Settings > Secrets and variables > Actions > New secret :
+   nom FIREBASE_SERVICE_ACCOUNT_ITN_1_B2660, valeur = tout le contenu du JSON.
+3. Envoie le contenu de ce dossier À LA RACINE du dépôt (index.html à la racine). Le dossier .github/workflows/deploy.yml doit y être
+   (si l'upload web ignore les dossiers cachés : Add file > Create new file > .github/workflows/deploy.yml, et colle le contenu).
+4. Chaque envoi sur main publie le site : https://itn-1-b2660.web.app
+5. Règles Realtime Database : déployées par le même workflow si le compte de service a le rôle "Firebase Rules Admin" (IAM). Sinon, colle database.rules.json dans la console.
+Le code à 6 chiffres reste la seule protection du compte.
