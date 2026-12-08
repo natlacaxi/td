@@ -1,4 +1,4 @@
-TalcoDNW — Talco-Distancial-Networks-Working
+TalcoDNW — Talco-Distancial Networks Working
 Déploiement automatique : GitHub -> Firebase Hosting (https://itn-1-b2660.web.app)
 
 1. Firebase (console) : Hosting > Commencer. Paramètres du projet > Comptes de service > Générer une nouvelle clé privée (JSON).
@@ -9,5 +9,5 @@ Déploiement automatique : GitHub -> Firebase Hosting (https://itn-1-b2660.web.a
 4. Envoie ce zip À LA RACINE du dépôt : le workflow le décompresse, range les dossiers dans le dépôt, puis publie le site.
 5. Règles de la base : database.rules.json (publiées par le workflow, ou à coller dans Realtime Database > Règles).
 
-Fichiers : index.html, css/, js/app.js (interface), js/realtime.js (Firebase temps réel), icons/, manifest.webmanifest, sw.js.
+Fichiers : index.html, css/, js/app.js (interface), js/realtime.js (Firebase temps réel), icons/ (logo Talco, favicon, badge de notification), manifest.webmanifest, sw.js.
 Le code à 6 chiffres reste la seule protection du compte.

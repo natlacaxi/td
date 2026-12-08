@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="fr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>TalcoDNW</title><meta name="theme-color" content="#000000">
+<title>TalcoDNW · Talco-Distancial Networks Working</title><meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TalcoDNW"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/favicon.svg" type="image/svg+xml"><link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/favicon.ico" sizes="any"><link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="icons/favicon-48.png" sizes="48x48" type="image/png"><link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="css/style.css"></head><body>
 
-<div id="splash"><img src="icons/favicon.svg" class="logo" alt=""><h1>TalcoDNW</h1><p>Talco-Distancial-Networks-Working</p></div>
+<div id="splash"><img src="icons/icon-512.png" class="logo" alt=""><h1 class="name"><span>Talco-Distancial</span><span class="g">Networks Working</span></h1><p>TalcoDNW</p></div>
 
 <div id="login" class="hidden"><div class="login">
- <div class="brand"><img src="icons/favicon.svg" class="logo" alt=""><h1>TalcoDNW</h1><p>Pilote tes écrans à distance, avec ton code à 6 chiffres.</p></div>
+ <div class="brand"><img src="icons/icon-512.png" class="logo" alt=""><h1 class="name"><span>Talco-Distancial</span><span class="g">Networks Working</span></h1><span class="tag">TalcoDNW</span><p>Pilote tes écrans à distance, avec ton code à 6 chiffres.</p></div>
  <div class="form">
   <div class="seg" id="lTabs" data-m="in"><i></i><button class="on" data-m="in">Se connecter</button><button data-m="new">Créer un compte</button></div>
   <p id="lHint" class="mut">Entre ton code à 6 chiffres pour retrouver tes appareils.</p>
@@ -19,28 +19,33 @@
   <small class="mut">Sur cet appareil, la connexion est mémorisée.</small>
   <button class="ghost inst hidden">Installer l'application</button>
  </div></div>
- <p class="foot">TalcoDNW, aussi appelé Talco-Distancial-Networks-Working ou TDNW : prompteur et présentation à distance, avec connexion par code à 6 chiffres et synchronisation en temps réel.</p></div>
+ <p class="foot">Talco-Distancial Networks Working, aussi appelé TalcoDNW ou TDNW : prompteur et présentation à distance, avec connexion par code à 6 chiffres et synchronisation en temps réel.</p></div>
 
 <div id="app" class="hidden">
-<aside><div class="sbrand"><img src="icons/favicon.svg" class="logo s" alt=""><b>TalcoDNW</b></div>
+<aside><div class="sbrand"><img src="icons/icon-192.png" class="logo s" alt=""><div><b>TalcoDNW</b><small>Talco-Distancial<br>Networks Working</small></div></div>
 <nav><button data-v="devices" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Appareils</button><button data-v="prompt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Prompteur</button><button data-v="present"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18M5 4v10h14V4M12 14v6M9 20h6"/></svg>Présentation</button><button data-v="texts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4"/></svg>Textes</button><button data-v="inbox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l3-8h12l3 8v6H3zM3 13h5l1 3h6l1-3h5"/></svg>Boîte<i id="badge" class="hidden">0</i></button><button data-v="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Réglages</button></nav>
 <button class="ghost inst hidden">Installer</button></aside>
 <main id="main" data-v="devices">
 <div id="tbar"><span class="mut">Appareil cible</span><select id="tSel"></select><span id="tState"></span></div>
 
-<section class="view on" id="v-devices"><h2>Appareils</h2><p class="mut">Choisis l'appareil à piloter. Tous partagent ton compte en temps réel.</p><div id="devList" class="grid"></div></section>
+<section class="view on" id="v-devices"><h2>Appareils</h2><p class="mut">Choisis l'appareil à piloter. Tous partagent ton compte en temps réel. « Initialiser » prévient l'appareil et prépare son écran à distance.</p><div id="devList" class="grid"></div></section>
 
 <section class="view" id="v-prompt"><h2>Prompteur</h2>
 <div class="panel"><input id="pTitle" placeholder="Titre (optionnel)"><textarea id="pText" placeholder="Texte à faire défiler…"></textarea>
 <div class="row"><select id="pLib"></select><button id="pSave">Enregistrer</button><button id="pMsg">Envoyer en message</button></div></div>
 <div class="panel"><h3>Prompts enregistrés</h3><div id="pList" class="grid"></div></div>
-<div class="panel"><div id="ctlP"></div>
-<div class="ctl"><span>Minuteur</span><div class="ci"><select data-k="tDir"><option value="up">Chronomètre ↑</option><option value="down">Compte à rebours ↓</option></select><input type="number" data-k="tDur" min="1" max="600" style="width:76px"><small class="mut">min</small></div></div>
-<div class="row"><button id="tStart">Démarrer</button><button id="tPause">Pause</button><button id="tReset">Remise à zéro</button></div></div>
+<div class="panel"><div id="ctlP"></div></div>
+<div class="panel" id="timer"><h3>Minuteur</h3><div id="tPrev" class="tprev">0:00</div>
+<div class="ctl"><span>Mode</span><div class="ci"><select data-k="tDir"><option value="up">Chronomètre ↑</option><option value="down">Compte à rebours ↓</option></select></div></div>
+<div class="ctl" id="tDurRow"><span>Durée <small class="mut" id="tDurHint"></small></span><div class="ci"><input type="number" data-k="tMin" min="0" max="600" inputmode="numeric" class="tn" aria-label="Minutes"><small class="mut">min</small><input type="number" data-k="tSec" min="0" max="59" inputmode="numeric" class="tn" aria-label="Secondes"><small class="mut">s</small></div></div>
+<div class="row"><button id="tStart" class="pri">Démarrer</button><button id="tPause">Pause</button><button id="tReset">Remise à zéro</button></div>
+<div class="seg2" id="tTabs" data-t="q"><i></i><button class="on" data-t="q">Rapides</button><button data-t="a">Avancés</button></div>
+<div id="tq" class="tpane"><div class="chips" id="tChips"></div><div class="chips" id="tAdj"></div></div>
+<div id="ta" class="tpane hidden"><div id="ctlTA"></div></div></div>
 <div class="panel row"><button id="pGo" class="pri">Envoyer et lancer</button><button id="pUpd">Mettre à jour</button><button id="pToggle">Pause / Reprise</button><button id="pTop">Début</button><button id="pStop" class="dng">Arrêter</button></div></section>
 
 <section class="view" id="v-present"><h2>Présentation</h2><p class="mut">Tape : le texte s'affiche en direct sur l'appareil choisi.</p>
-<div class="panel"><textarea id="sText" placeholder="Écris ici…" style="min-height:180px;font-size:20px"></textarea><div class="row"><button id="sBlankB">Écran noir</button><button id="sClear">Effacer</button><button id="sEnd" class="dng">Terminer</button></div></div>
+<div class="panel"><textarea id="sText" placeholder="Écris ici…" style="min-height:180px;font-size:20px"></textarea><div class="row"><button id="sInit">Initialiser l'écran</button><button id="sBlankB">Écran noir</button><button id="sClear">Effacer</button><button id="sEnd" class="dng">Terminer</button></div></div>
 <div class="panel" id="ctlS"></div></section>
 
 <section class="view" id="v-texts"><h2>Textes</h2>
@@ -52,11 +57,16 @@
 <section class="view" id="v-settings"><h2>Réglages</h2>
 <div class="panel"><span class="mut">Code du compte</span><div id="setCode" class="bigcode"></div><button id="copy">Copier le code</button></div>
 <div class="panel"><span class="mut">Nom de cet appareil</span><input id="setName" maxlength="30"><button id="rename">Renommer</button></div>
+<div class="panel"><h3>Notifications</h3>
+<div class="ctl"><span>Notifications sur cet appareil<small class="mut db">Message reçu, écran lancé, minuteur terminé (app en arrière-plan)</small></span><div class="ci"><label class="sw-t"><input type="checkbox" id="nOn"><span></span></label></div></div>
+<div class="ctl"><span>Confirmer avant d'ouvrir un écran à distance<small class="mut db">Une notification « Ouvrir / Refuser » s'affiche avant l'écran</small></span><div class="ci"><label class="sw-t"><input type="checkbox" id="nAsk"><span></span></label></div></div>
+<small class="mut" id="nHint"></small><div class="row"><button id="nTest">Tester la notification</button></div></div>
 <div class="panel"><button class="ghost inst hidden">Installer l'application</button><button id="out" class="dng">Quitter le compte</button></div></section>
 </main></div>
 
 <div id="stage" class="hidden" data-mode="prompter"><div id="stTop"><span id="stTitle"></span><span id="stTimer"></span></div>
 <div id="stScroll"><div id="stBody"></div></div><div id="stGuide"></div>
 <div id="stBar"><button data-s="top" class="po">Début</button><button data-s="slower" class="po">Plus lent</button><button id="stPlay" data-s="toggle" class="po">Pause</button><button data-s="faster" class="po">Plus rapide</button><button data-s="smaller">Texte −</button><button data-s="bigger">Texte +</button><button data-s="blank">Écran noir</button><button data-s="close" class="dng">Quitter</button></div></div>
+<div id="ask" class="hidden"><div class="askc"><img src="icons/icon-192.png" class="logo s" alt=""><h3>Demande d'écran</h3><p id="askT"></p><div class="row"><button id="askYes" class="pri">Ouvrir</button><button id="askNo" class="dng">Refuser</button></div></div></div>
 <div id="toast"></div>
 <script type="module" src="js/app.js"></script></body></html>
